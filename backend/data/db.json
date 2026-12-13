@@ -1,0 +1,103 @@
+{
+  "users": [
+    {
+      "id": "20l8WABzLWI",
+      "username": "Анастасия",
+      "password": "123456",
+      "email": "admin@gmail.com",
+      "role": "admin",
+      "data": {
+        "clients": [
+          {
+            "id": "86217abd-33cb-400b-8ef9-0713f2a9616b",
+            "firstName": "Иван",
+            "lastName": "Иванов",
+            "phone": "89603334567",
+            "email": "ivanov@mail.ru",
+            "subscription": {
+              "id": "d9d4ef99-ae92-45b4-a2e3-c0d4293f0ba9",
+              "type": "month",
+              "startDate": "2026-12-10",
+              "endDate": "2027-01-10",
+              "status": "active",
+              "price": 2000
+            }
+          },
+          {
+            "id": "685e1aa1-1937-47fc-9a90-36dfd958e1ed",
+            "firstName": "Анастасия",
+            "lastName": "Сергиенко",
+            "phone": "345678987654",
+            "email": "sergienko@mail.ru",
+            "subscription": {
+              "id": "9d1bdee5-03c3-48eb-b362-36892c11225c",
+              "type": "month",
+              "startDate": "2026-12-11",
+              "endDate": "2027-01-11",
+              "status": "active",
+              "price": 1200
+            }
+          },
+          {
+            "id": "c4cfa49b-e241-46f2-a293-e187e5b14823",
+            "firstName": "Антон",
+            "lastName": "Антонов",
+            "phone": "88001234545",
+            "email": "antonov@mail.ru",
+            "subscription": {
+              "id": "64a52d4e-11f3-4db0-8b71-0e0fa772ad60",
+              "type": "month",
+              "startDate": "2026-12-10",
+              "endDate": "2027-01-10",
+              "status": "active",
+              "price": 2000
+            }
+          },
+          {
+            "id": "5672c225-50ed-4281-b021-f4122a5ede58",
+            "firstName": "Анна",
+            "lastName": "Сиренева",
+            "phone": "89031235678",
+            "email": "admi11n@gmail.com"
+          },
+          {
+            "id": "daa05ace-c3cd-4cf5-9c2d-ba207c35ee2a",
+            "firstName": "Олег",
+            "lastName": "Сидоров",
+            "phone": "1234567890",
+            "email": "admin1@gmail.com",
+            "subscription": {
+              "id": "8622d299-5f08-463f-9497-56d49a623d35",
+              "type": "month",
+              "startDate": "2026-12-13",
+              "endDate": "2027-01-13",
+              "status": "active",
+              "price": 2000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "NfjBgpan2SY",
+      "username": "Олег",
+      "password": "123457",
+      "email": "admin1@gmail.com",
+      "role": "client",
+      "data": {
+        "clients": []
+      }
+    },
+    {
+      "id": "pBPzC00fc-8",
+      "username": "Анна",
+      "password": "111111",
+      "email": "admin2@gmail.com",
+      "role": "client",
+      "data": {
+        "clients": []
+      }
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
