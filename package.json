@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "render:build": "cd frontend && npm install && npm run build && cd ../backend && npm install && npm run build",
-    "render:start": "cd backend && npx concurrently \"npm run db\" \"node dist/main.js\""
+    "render:start": "cd backend && node dist/main.js"
   },
   "repository": {
     "type": "git",
