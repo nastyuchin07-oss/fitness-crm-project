@@ -1,0 +1,55 @@
+<div class="profile-layout">
+  <header class="profile-header">
+    <div class="logo">️ FitClub</div>
+    <button class="btn-logout" (click)="logout()">Выйти</button>
+  </header>
+
+  <main class="profile-content">
+    <div class="welcome-card">
+      <div class="user-avatar">
+        {{ authService.currentUser()?.username?.charAt(0)?.toUpperCase() }}
+      </div>
+      <div class="user-details">
+        <h1>Привет, {{ authService.currentUser()?.username }}!</h1>
+        <p>{{ authService.currentUser()?.email }}</p>
+      </div>
+    </div>
+
+    <div class="subscription-card">
+      <h2>Мой абонемент</h2>
+
+      @if (isLoading()) {
+        <p class="loading">Загрузка данных...</p>
+      } @else {
+        @if (subscription()) {
+          <div class="sub-info">
+            <div class="sub-status">
+              <span class="badge active">Активен</span>
+            </div>
+            <div class="sub-detail">
+              <span>Тип:</span>
+              <strong>
+                @if (subscription()!.type === 'month') { Месяц }
+                @if (subscription()!.type === 'quarter') { 3 месяца }
+                @if (subscription()!.type === 'year') { Год }
+              </strong>
+            </div>
+            <div class="sub-detail">
+              <span>Период:</span>
+              <strong>с {{ subscription()!.startDate }} по {{ subscription()!.endDate }}</strong>
+            </div>
+            <div class="sub-detail">
+              <span>Стоимость:</span>
+              <strong>{{ subscription()!.price }} руб.</strong>
+            </div>
+          </div>
+        } @else {
+          <div class="empty-sub">
+            <p>У вас пока нет абонемента.</p>
+            <p class="hint">Пожалуйста, обратитесь к администратору клуба для оформления.</p>
+          </div>
+        }
+      }
+    </div>
+  </main>
+</div>

@@ -1,0 +1,107 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-icon"></span> FitClub
+    </div>
+
+    <nav class="sidebar__nav">
+      <a routerLink="/dashboard" class="nav-item active">
+        <span class="nav-icon"></span> Статистика
+      </a>
+      <a routerLink="/clients" class="nav-item">
+        <span class="nav-icon"></span> Клиенты
+      </a>
+    </nav>
+
+    <div class="sidebar__bottom">
+      <div class="user-profile-mini">
+        <div class="user-avatar-mini">
+          {{ getUserInitial() }}
+        </div>
+        <div class="user-info-mini">
+          <span class="user-name-mini">{{ authService.currentUser()?.username }}</span>
+          <span class="user-role-mini">Администратор</span>
+        </div>
+      </div>
+
+      <button class="btn-logout" (click)="logout()">
+        <span class="nav-icon"></span> Выйти
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Обзор клуба</h1>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-title">Всего клиентов</span>
+          <span class="stat-value">{{ totalClients() }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-title">Активные абонементы</span>
+          <span class="stat-value">{{ activeSubscriptions() }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon red">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 22h14"></path>
+            <path d="M5 2h14"></path>
+            <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path>
+            <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-title">Истекают на этой неделе</span>
+          <span class="stat-value">{{ expiringSoon() }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="recent-block">
+      <h2>Последние добавленные</h2>
+      <div class="recent-list">
+        @for (client of clientService.clients().slice(-3).reverse(); track client.id) {
+          <div class="recent-item">
+            <div class="recent-avatar">{{ client.firstName[0] }}{{ client.lastName[0] }}</div>
+            <div class="recent-details">
+              <span class="recent-name">{{ client.lastName }} {{ client.firstName }}</span>
+              <span class="recent-phone">{{ client.phone }}</span>
+            </div>
+            @if (client.subscription) {
+              <span class="badge active">Активен</span>
+            } @else {
+              <span class="badge inactive">Нет абонемента</span>
+            }
+          </div>
+        } @empty {
+          <p class="empty-text">Клиентов пока нет. <a routerLink="/clients">Добавьте первого!</a></p>
+        }
+      </div>
+    </div>
+  </main>
+</div>

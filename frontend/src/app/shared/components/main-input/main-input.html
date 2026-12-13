@@ -1,0 +1,16 @@
+<div class="input-group">
+  <label>{{ title }}</label>
+  <input
+    [type]="type_input"
+    [placeholder]="placeholder"
+    [formControl]="control"
+    [class.invalid]="control.invalid && (control.touched || control.dirty)"
+  />
+  @if (control.invalid && (control.touched || control.dirty)) {
+    @if(alert){
+      <div class="error-text">
+        <span>{{alert}}</span>
+      </div>
+    }
+  }
+</div>

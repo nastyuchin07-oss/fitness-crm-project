@@ -1,0 +1,35 @@
+button {
+  width: 100%;
+  padding: 10px 16px;
+  background-color: var(--primary);
+  color: #000000;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+button.red {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+button.red:hover:not(:disabled) {
+  background-color: #1f1f1f;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+button:disabled {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}

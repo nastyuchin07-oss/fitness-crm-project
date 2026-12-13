@@ -1,0 +1,40 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Вход в систему</h2>
+    <p class="subtitle">Добро пожаловать в FitClub!</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <main-input
+        [title]="'Email:'"
+        [type_input]="'email'"
+        [placeholder]="'admin@fitness.ru'"
+        [control]="loginForm.controls.email"
+        [alert]="emailError()"
+      />
+
+      <main-input
+        [title]="'Пароль:'"
+        [type_input]="'password'"
+        [placeholder]="'••••••'"
+        [control]="loginForm.controls.password"
+        [alert]="passwordError()"
+      />
+
+      @if (attentionMessage()) {
+        <div class="alert-error">{{ attentionMessage() }}</div>
+      }
+
+      <main-button
+        [type_button]="'submit'"
+        [title]="isLoading() ? 'Загрузка...' : 'Войти'"
+        [disabled]="isLoading()"
+      />
+
+    </form>
+
+    <div class="auth-footer">
+      Нет аккаунта? <a routerLink="/register">Зарегистрироваться</a>
+    </div>
+  </div>
+</div>

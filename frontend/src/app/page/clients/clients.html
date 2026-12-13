@@ -1,0 +1,232 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-icon"></span> FitClub
+    </div>
+
+    <nav class="sidebar__nav">
+      <a routerLink="/dashboard" class="nav-item">
+        <span class="nav-icon"></span> Статистика
+      </a>
+      <a routerLink="/clients" class="nav-item active">
+        <span class="nav-icon"></span> Клиенты
+      </a>
+    </nav>
+
+    <div class="sidebar__bottom">
+      <div class="user-profile-mini">
+        <div class="user-avatar-mini">
+          {{ getUserInitial() }}
+        </div>
+        <div class="user-info-mini">
+          <span class="user-name-mini">{{ authService.currentUser()?.username }}</span>
+          <span class="user-role-mini">Администратор</span>
+        </div>
+      </div>
+
+      <button class="btn-logout" (click)="logout()">
+        <span class="nav-icon"></span> Выйти
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="toolbar">
+      <h1>Клиенты клуба</h1>
+
+      <div class="toolbar__actions">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Поиск по имени или телефону..."
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+        >
+
+        <main-button
+          [title]="'+ Добавить клиента'"
+          [action]="openAddModal.bind(this)"
+          style="width: auto;"
+        />
+      </div>
+    </div>
+
+    <div class="table-container">
+      @if (clientService.isLoading()) {
+        <div class="loading">Загрузка данных...</div>
+      } @else {
+        <table class="clients-table">
+          <thead>
+          <tr>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Статус абонемента</th>
+            <th>Действия</th>
+          </tr>
+          </thead>
+          <tbody>
+            @for (client of filteredClients(); track client.id) {
+              <tr>
+                <td class="client-name">{{ client.lastName }} {{ client.firstName }}</td>
+                <td>{{ client.phone }}</td>
+                <td>{{ client.email }}</td>
+                <td>
+                  @if (client.subscription) {
+                    <span class="badge active">Активен</span>
+                  } @else {
+                    <span class="badge inactive">Нет абонемента</span>
+                  }
+                </td>
+                <td>
+                  <button class="btn-icon btn-edit" (click)="openEditModal(client)" title="Редактировать">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                  </button>
+
+                  <button class="btn-icon btn-view" (click)="openViewModal(client)" title="Посмотреть профиль">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+
+                  <button class="btn-icon btn-sub" (click)="openSubModal(client.id, client.subscription)" title="Оформить/Продлить абонемент">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                      <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
+                  </button>
+
+                  <button class="btn-icon btn-delete" (click)="deleteClient(client.id)" title="Удалить">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-state">Клиенты не найдены. Добавьте первого!</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </main>
+</div>
+
+@if (isModalOpen()) {
+  <div class="modal-overlay" (click)="isModalOpen.set(false)">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>{{ editingClientId() ? 'Редактирование клиента' : 'Добавление клиента' }}</h2>
+
+      <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+        <main-input [title]="'Имя:'" [control]="clientForm.controls.firstName" [alert]="getError('firstName')" />
+        <main-input [title]="'Фамилия:'" [control]="clientForm.controls.lastName" [alert]="getError('lastName')" />
+        <main-input [title]="'Телефон:'" [placeholder]="'+79991234567'" [control]="clientForm.controls.phone" [alert]="getError('phone')" />
+        <main-input [title]="'Email:'" [type_input]="'email'" [control]="clientForm.controls.email" [alert]="getError('email')" />
+
+        <div class="modal-actions">
+          <main-button
+            [title]="'Отмена'"
+            [type_button]="'button'"
+            [type_css]="true"
+            [action]="isModalOpen.set.bind(null, false)"
+          />
+          <main-button
+            [title]="isSubmitting() ? 'Сохранение...' : (editingClientId() ? 'Обновить' : 'Сохранить')"
+            [type_button]="'submit'"
+            [disabled]="isSubmitting()"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (isSubModalOpen()) {
+  <div class="modal-overlay" (click)="isSubModalOpen.set(false)">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Оформить / Продлить абонемент</h2>
+
+      <form [formGroup]="subForm" (ngSubmit)="onSubmitSubscription()">
+
+        <div style="margin-bottom: 15px;">
+          <label style="display:block; margin-bottom:5px; font-size:14px;">Тип абонемента:</label>
+          <select formControlName="type" (change)="onTypeChange()" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+            <option value="month">Месяц</option>
+            <option value="quarter">3 месяца</option>
+            <option value="year">Год</option>
+          </select>
+        </div>
+
+        <main-input [title]="'Дата начала:'" [type_input]="'date'" [control]="subForm.controls.startDate" />
+        <main-input [title]="'Дата окончания:'" [type_input]="'date'" [control]="subForm.controls.endDate" />
+        <main-input [title]="'Стоимость (руб):'" [type_input]="'number'" [control]="subForm.controls.price" />
+
+        <div class="modal-actions">
+          <main-button
+            [title]="'Отмена'"
+            [type_button]="'button'"
+            [type_css]="true"
+            [action]="isSubModalOpen.set.bind(null, false)"
+          />
+          <main-button
+            [title]="'Оформить'"
+            [type_button]="'submit'"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (isViewModalOpen() && viewingClient()) {
+  <div class="modal-overlay" (click)="isViewModalOpen.set(false)">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="profile-header">
+        <div class="profile-avatar">
+          {{ viewingClient()!.firstName[0] }}{{ viewingClient()!.lastName[0] }}
+        </div>
+        <div>
+          <h2 style="margin:0;">{{ viewingClient()!.lastName }} {{ viewingClient()!.firstName }}</h2>
+          <span style="color:#777;">Клиент клуба</span>
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <p><strong>Телефон:</strong> {{ viewingClient()!.phone }}</p>
+        <p><strong>Email:</strong> {{ viewingClient()!.email }}</p>
+      </div>
+
+      <hr style="border:0; border-top:1px solid #eee; margin: 20px 0;">
+
+      <h3>Абонемент</h3>
+      @if (viewingClient()!.subscription) {
+        <div class="subscription-details">
+          <p><strong>Тип:</strong> {{ getSubscriptionTypeName(viewingClient()!.subscription!.type) }}</p>
+          <p><strong>Период:</strong> с {{ viewingClient()!.subscription!.startDate }} по {{ viewingClient()!.subscription!.endDate }}</p>
+          <p><strong>Стоимость:</strong> {{ viewingClient()!.subscription!.price }} руб.</p>
+          <p><strong>Статус:</strong> <span class="badge active">Активен</span></p>
+        </div>
+      } @else {
+        <p style="color:#c62828;">У клиента нет активного абонемента.</p>
+      }
+
+      <div class="modal-actions" style="justify-content: flex-end;">
+        <main-button
+          [title]="'Закрыть'"
+          [type_button]="'button'"
+          [type_css]="true"
+          [action]="isViewModalOpen.set.bind(null, false)"
+        />
+      </div>
+    </div>
+  </div>
+}
