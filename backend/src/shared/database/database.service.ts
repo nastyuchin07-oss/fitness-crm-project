@@ -46,7 +46,7 @@ export class DatabaseService {
         const user = await this.getUserByUid(userUID);
         if (!user) return;
 
-        user.data.clients = user.data.clients.map(c => c.id === client.id ? client : c);
+        user.data.clients = user.data.clients?.map(c => c.id === client.id ? client : c) || [];
 
         await fetch(`${this.jsonServerIP}/users/${userUID}`, {
             method: 'PATCH',
@@ -59,7 +59,7 @@ export class DatabaseService {
         const user = await this.getUserByUid(userUID);
         if (!user) return;
 
-        user.data.clients = user.data.clients.filter(c => c.id !== clientId);
+        user.data.clients = user.data.clients?.filter(c => c.id !== clientId) || [];
 
         await fetch(`${this.jsonServerIP}/users/${userUID}`, {
             method: 'PATCH',
@@ -68,7 +68,6 @@ export class DatabaseService {
         });
     }
 
-    // --- ПОИСК КЛИЕНТА ПО EMAIL (ДЛЯ ПРОФИЛЯ) ---
     public async findClientByEmail(email: string): Promise<ClientDbRecord | null> {
         const response = await fetch(`${this.jsonServerIP}/users`);
         if (!response.ok) throw new Error(`Ошибка базы данных: ${response.status}`);
@@ -77,7 +76,7 @@ export class DatabaseService {
 
         for (const user of users) {
             if (user.data && user.data.clients) {
-                const client = user.data.clients.find(c => c.email === email);
+                const client = user.data.clients?.find(c => c.email === email);
                 if (client) return client;
             }
         }

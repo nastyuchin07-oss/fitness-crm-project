@@ -1,0 +1,26 @@
+{
+  "name": "fitness-crm-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "render:build": "cd frontend && npm install && npm run build && cd ../backend && npm install && npm run build",
+    "render:start": "concurrently \"npm --prefix backend start\" \"npx json-server --watch backend/data/db.json --port 3001 --host 0.0.0.0\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nastyuchin07-oss/fitness-crm-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nastyuchin07-oss/fitness-crm-project/issues"
+  },
+  "homepage": "https://github.com/nastyuchin07-oss/fitness-crm-project#readme",
+  "dependencies": {
+    "concurrently": "^10.1.0",
+    "json-server": "^1.0.0-beta.15"
+  }
+}
