@@ -15,7 +15,6 @@ export class UsersController {
         private readonly usersService: UsersService
     ) {}
 
-    // --- АВТОРИЗАЦИЯ ---
     @Post('register')
     async registerUser(@Body() body: CreateUserRequest, @Res({ passthrough: true }) response: Response) {
         const existingUser = await this.databaseService.getUserByEmail(body.email);
@@ -57,7 +56,6 @@ export class UsersController {
         return { status: 200, message: 'success', user: safeUser };
     }
 
-    // --- КЛИЕНТЫ ---
     @Get('clients')
     async getClients(@Cookies(SESSION_COOKIE) cookieToken?: string) {
         const userId = this.usersService.requireUserId(cookieToken);

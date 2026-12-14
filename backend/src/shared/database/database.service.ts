@@ -27,7 +27,6 @@ export class DatabaseService {
         return users.length > 0 ? users[0] : null;
     }
 
-    // --- РАБОТА С КЛИЕНТАМИ ---
     public async addClientToUser(client: ClientDbRecord, userUID: string): Promise<void> {
         const user = await this.getUserByUid(userUID);
         if (!user) return;
